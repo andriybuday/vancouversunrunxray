@@ -9,7 +9,7 @@ st.set_page_config(page_title="Vancouver Sun Run 2026", layout="centered")
 DATA_URL = "sunrun2026_clean.csv"
 
 COLS = [
-    "final_place", "name", "bib", "city", "province", "country",
+    "final_place", "bib", "city", "province", "country",
     "sex", "category", "age_group",
     "chip_time_min", "gun_time_min", "km_pace_min",
     "start_delay_sec", "sex_place", "cat_place", "cat_total",
@@ -504,10 +504,10 @@ with tab_results:
 
     corral_df = filtered.dropna(subset=["gun_time_min", "start_delay_sec"])
     display = corral_df.nlargest(500, "positions_gained")[
-        ["final_place", "name", "city", "category",
+        ["final_place", "bib", "city", "category",
          "chip_time_fmt", "gun_time_fmt", "start_delay_sec", "positions_gained"]
     ].rename(columns={
-        "final_place": "Chip Place", "name": "Name", "city": "City",
+        "final_place": "Chip Place", "bib": "Bib", "city": "City",
         "category": "Category", "chip_time_fmt": "Chip Time",
         "gun_time_fmt": "Gun Time", "start_delay_sec": "Start Delay (s)",
         "positions_gained": "Positions Gained",
@@ -579,8 +579,8 @@ with tab_results:
         x=sample["start_delay_sec"], y=sample["chip_time_min"],
         mode="markers",
         marker=dict(size=4, color="#1f77b4", opacity=0.4),
-        text=sample["name"],
-        hovertemplate="%{text}<br>Delay: %{x:.0f}s<br>Time: %{y:.1f} min<extra></extra>",
+        text=sample["bib"].astype(str),
+        hovertemplate="Bib %{text}<br>Delay: %{x:.0f}s<br>Time: %{y:.1f} min<extra></extra>",
     ))
     fig_scatter.update_layout(
         xaxis_title="Start delay (seconds)", yaxis_title="Chip time (min)",
