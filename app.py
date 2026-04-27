@@ -6,10 +6,7 @@ import gpxpy
 
 st.set_page_config(page_title="Vancouver Sun Run 2026", layout="centered")
 
-DATA_URL = (
-    "https://raw.githubusercontent.com/jaclynliujia/"
-    "2026VancouverSunRunResultsAnalysis/main/data/clean/sunrun2026_clean.csv"
-)
+DATA_URL = "sunrun2026_clean.csv"
 
 COLS = [
     "final_place", "name", "bib", "city", "province", "country",
